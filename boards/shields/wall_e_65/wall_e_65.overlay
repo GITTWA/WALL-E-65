@@ -7,66 +7,75 @@
         zmk,physical-layout = &physical_layout0;
     };
 
-    /* Matrice Elettrica Hardware (Pin nativi nRF52840) */
+    /* LED fisico Caps Lock (Modulo zmk-behavior-CAPS-LOKS-ACCENTATE)
+     * Collegamento: P1.02 -> Resistenza (1 kΩ - 2.2 kΩ) -> Anodo LED (+) -> Catodo LED (-) -> GND */
+    caps_lock_led: caps_lock_led {
+        compatible = "zmk,caps-acc-led";
+        gpios = <&gpio1 2 GPIO_ACTIVE_HIGH>; /* P1.02 (pad centrale) */
+    };
+
+    /* Matrice Elettrica Hardware 5x14 (Pin SuperMini nRF52840 / nice_nano_v2) */
     kscan0: kscan_0 {
         compatible = "zmk,kscan-gpio-matrix";
         label = "KSCAN";
         diode-direction = "col2row";
         wakeup-source;
 
-        /* Le 10 Righe nell'ordine corretto del test Python */
+        /* 5 Righe (Fili rossi: lato sinistro scheda dall'alto in basso) */
         row-gpios
-            = <&gpio0  6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 0: P0.06 */
-            , <&gpio0  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 1: P0.08 */
-            , <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 2: P0.17 */
-            , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 3: P0.20 */
-            , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 4: P0.22 */
-            , <&gpio1  6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 5: P1.06 */
-            , <&gpio0 24 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 6: P0.24 */
-            , <&gpio1  0 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 7: P1.00 */
-            , <&gpio0 11 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 8: P0.11 */
-            , <&gpio1  4 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 9: P1.04 */
+            = <&gpio0  6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 0 (ESC):   P0.06 */
+            , <&gpio0  8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 1 (TAB):   P0.08 */
+            , <&gpio0 17 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 2 (CAPS):  P0.17 */
+            , <&gpio0 20 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 3 (SHIFT): P0.20 */
+            , <&gpio0 22 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)> /* Row 4 (CTRL):  P0.22 */
             ;
 
-        /* Le 8 Colonne nell'ordine corretto del test Python */
+        /* 14 Colonne (Fili verdi) */
         col-gpios
-            = <&gpio0 31 GPIO_ACTIVE_HIGH> /* Col 0: P0.31 */
-            , <&gpio0 29 GPIO_ACTIVE_HIGH> /* Col 1: P0.29 */
-            , <&gpio0  2 GPIO_ACTIVE_HIGH> /* Col 2: P0.02 */
-            , <&gpio1 15 GPIO_ACTIVE_HIGH> /* Col 3: P1.15 */
-            , <&gpio1 13 GPIO_ACTIVE_HIGH> /* Col 4: P1.13 */
-            , <&gpio1 11 GPIO_ACTIVE_HIGH> /* Col 5: P1.11 */
-            , <&gpio0 10 GPIO_ACTIVE_HIGH> /* Col 6: P0.10 */
-            , <&gpio0  9 GPIO_ACTIVE_HIGH> /* Col 7: P0.09 */
+            = <&gpio0 24 GPIO_ACTIVE_HIGH> /* Col 0  (ESC):       P0.24 */
+            , <&gpio1  0 GPIO_ACTIVE_HIGH> /* Col 1  (1):         P1.00 */
+            , <&gpio0 11 GPIO_ACTIVE_HIGH> /* Col 2  (2):         P0.11 */
+            , <&gpio1  4 GPIO_ACTIVE_HIGH> /* Col 3  (3):         P1.04 */
+            , <&gpio1  6 GPIO_ACTIVE_HIGH> /* Col 4  (4):         P1.06 */
+            , <&gpio0 31 GPIO_ACTIVE_HIGH> /* Col 5  (5):         P0.31 */
+            , <&gpio0 29 GPIO_ACTIVE_HIGH> /* Col 6  (6):         P0.29 */
+            , <&gpio0  2 GPIO_ACTIVE_HIGH> /* Col 7  (7):         P0.02 */
+            , <&gpio1 15 GPIO_ACTIVE_HIGH> /* Col 8  (8):         P1.15 */
+            , <&gpio1 13 GPIO_ACTIVE_HIGH> /* Col 9  (9..,+DX):   P1.13 */
+            , <&gpio1 11 GPIO_ACTIVE_HIGH> /* Col 10 (0):         P1.11 */
+            , <&gpio0 10 GPIO_ACTIVE_HIGH> /* Col 11 ('):         P0.10 */
+            , <&gpio0  9 GPIO_ACTIVE_HIGH> /* Col 12 (ì):         P0.09 */
+            , <&gpio1  1 GPIO_ACTIVE_HIGH> /* Col 13 (BACKSPACE): P1.01 (pad centrale) */
             ;
     };
 
-    /* Mappa di associazione coordinate elettriche (68 tasti) */
+    /* Mappa di associazione coordinate elettriche (66 tasti) */
     default_transform: keymap_transform_0 {
         compatible = "zmk,matrix-transform";
-        columns = <8>;
-        rows = <10>;
+        columns = <14>;
+        rows = <5>;
         map = <
-            /* Fila 0 (15 tasti) */
-            RC(0,0) RC(0,1) RC(0,2) RC(0,3) RC(0,4) RC(0,5) RC(0,6) RC(0,7) RC(5,0) RC(5,1) RC(5,2) RC(5,3) RC(5,4) RC(5,5) RC(5,6)
-            /* Fila 1 (15 tasti) */
-            RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5) RC(1,6) RC(1,7) RC(6,0) RC(6,1) RC(6,2) RC(6,3) RC(6,4) RC(6,5) RC(6,6)
-            /* Fila 2 (14 tasti) */
-            RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(2,6) RC(2,7) RC(7,0) RC(7,1) RC(7,2) RC(7,3) RC(7,4)         RC(7,6)
-            /* Fila 3 (14 tasti) */
-            RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,7) RC(8,7) RC(8,0) RC(8,1) RC(8,2)         RC(8,4) RC(8,5)
-            /* Fila 4 (10 tasti) */
-            RC(4,0) RC(4,1) RC(4,2)                 RC(4,5)                   RC(9,1) RC(9,2) RC(9,3) RC(9,4) RC(9,5) RC(9,6)
+            /* Fila 0 (14 tasti) */
+            RC(0,0) RC(0,1) RC(0,2) RC(0,3) RC(0,4) RC(0,5) RC(0,6) RC(0,7) RC(0,8) RC(0,9) RC(0,10) RC(0,11) RC(0,12) RC(0,13)
+            /* Fila 1 (14 tasti) */
+            RC(1,0) RC(1,1) RC(1,2) RC(1,3) RC(1,4) RC(1,5) RC(1,6) RC(1,7) RC(1,8) RC(1,9) RC(1,10) RC(1,11) RC(1,12) RC(1,13)
+            /* Fila 2 (13 tasti) */
+            RC(2,0) RC(2,1) RC(2,2) RC(2,3) RC(2,4) RC(2,5) RC(2,6) RC(2,7) RC(2,8) RC(2,9) RC(2,10) RC(2,11) RC(2,12)
+            /* Fila 3 (15 tasti: Canc collegato a Row 2, Col 13) */
+            RC(3,0) RC(3,1) RC(3,2) RC(3,3) RC(3,4) RC(3,5) RC(3,6) RC(3,7) RC(3,8) RC(3,9) RC(3,10) RC(3,11) RC(3,12) RC(3,13) RC(2,13)
+            /* Fila 4 (10 tasti: DX collegato a Row 4, Col 9) */
+            RC(4,0) RC(4,1) RC(4,2) RC(4,3)                 RC(4,6)                 RC(4,10) RC(4,11) RC(4,12) RC(4,13) RC(4,9)
         >;
     };
 
-    /* Layout Fisico per ZMK Studio (68 tasti) */
+    /* Layout Fisico per ZMK Studio (66 tasti) */
     physical_layout0: physical_layout_0 {
         compatible = "zmk,physical-layout";
-        display-name = "WALL-E 65";
+        display-name = "WALL-E 60";
         transform = <&default_transform>;
         kscan = <&kscan0>;
         keys
+            /* Fila 0 (14 tasti, larghezza 15.00u) */
             = <&key_physical_attrs 100 100    0   0 0 0 0>
             , <&key_physical_attrs 100 100  100   0 0 0 0>
             , <&key_physical_attrs 100 100  200   0 0 0 0>
@@ -81,8 +90,8 @@
             , <&key_physical_attrs 100 100 1100   0 0 0 0>
             , <&key_physical_attrs 100 100 1200   0 0 0 0>
             , <&key_physical_attrs 200 100 1300   0 0 0 0>
-            , <&key_physical_attrs 100 100 1500   0 0 0 0>
 
+            /* Fila 1 (14 tasti, larghezza 15.00u con Enter ISO) */
             , <&key_physical_attrs 150 100    0 100 0 0 0>
             , <&key_physical_attrs 100 100  150 100 0 0 0>
             , <&key_physical_attrs 100 100  250 100 0 0 0>
@@ -97,8 +106,8 @@
             , <&key_physical_attrs 100 100 1150 100 0 0 0>
             , <&key_physical_attrs 100 100 1250 100 0 0 0>
             , <&key_physical_attrs 125 200 1375 100 0 0 0>
-            , <&key_physical_attrs 100 100 1500 100 0 0 0>
 
+            /* Fila 2 (13 tasti, larghezza 13.75u + Enter ISO) */
             , <&key_physical_attrs 175 100    0 200 0 0 0>
             , <&key_physical_attrs 100 100  175 200 0 0 0>
             , <&key_physical_attrs 100 100  275 200 0 0 0>
@@ -112,8 +121,8 @@
             , <&key_physical_attrs 100 100 1075 200 0 0 0>
             , <&key_physical_attrs 100 100 1175 200 0 0 0>
             , <&key_physical_attrs 100 100 1275 200 0 0 0>
-            , <&key_physical_attrs 100 100 1500 200 0 0 0>
 
+            /* Fila 3 (15 tasti, larghezza 15.25u) */
             , <&key_physical_attrs 125 100    0 300 0 0 0>
             , <&key_physical_attrs 100 100  125 300 0 0 0>
             , <&key_physical_attrs 100 100  225 300 0 0 0>
@@ -126,19 +135,21 @@
             , <&key_physical_attrs 100 100  925 300 0 0 0>
             , <&key_physical_attrs 100 100 1025 300 0 0 0>
             , <&key_physical_attrs 100 100 1125 300 0 0 0>
-            , <&key_physical_attrs 175 100 1225 300 0 0 0>
-            , <&key_physical_attrs 100 100 1400 300 0 0 0>
+            , <&key_physical_attrs 100 100 1225 300 0 0 0>
+            , <&key_physical_attrs 100 100 1325 300 0 0 0>
+            , <&key_physical_attrs 100 100 1425 300 0 0 0>
 
-            , <&key_physical_attrs 125 100    0 400 0 0 0>
-            , <&key_physical_attrs 125 100  125 400 0 0 0>
-            , <&key_physical_attrs 125 100  250 400 0 0 0>
-            , <&key_physical_attrs 625 100  375 400 0 0 0>
-            , <&key_physical_attrs 100 100 1000 400 0 0 0>
-            , <&key_physical_attrs 100 100 1100 400 0 0 0>
-            , <&key_physical_attrs 100 100 1200 400 0 0 0>
-            , <&key_physical_attrs 100 100 1300 400 0 0 0>
-            , <&key_physical_attrs 100 100 1400 400 0 0 0>
-            , <&key_physical_attrs 100 100 1500 400 0 0 0>
+            /* Fila 4 (10 tasti, larghezza 15.25u) */
+            , <&key_physical_attrs 100 100    0 400 0 0 0>
+            , <&key_physical_attrs 100 100  100 400 0 0 0>
+            , <&key_physical_attrs 100 100  200 400 0 0 0>
+            , <&key_physical_attrs 100 100  300 400 0 0 0>
+            , <&key_physical_attrs 625 100  400 400 0 0 0>
+            , <&key_physical_attrs 100 100 1025 400 0 0 0>
+            , <&key_physical_attrs 100 100 1125 400 0 0 0>
+            , <&key_physical_attrs 100 100 1225 400 0 0 0>
+            , <&key_physical_attrs 100 100 1325 400 0 0 0>
+            , <&key_physical_attrs 100 100 1425 400 0 0 0>
             ;
     };
 };
