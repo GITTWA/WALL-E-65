@@ -68,7 +68,7 @@ Per evitare pressioni accidentali di reset o cambio profilo Bluetooth, le funzio
 
 ### 6. Funzioni firmware e hardware integrate
 - **Bluetooth potenziato e a bassa latenza:** potenza TX a `+8 dBm` e intervallo di connessione `7.5–15 ms`.
-- **Deep Sleep automatico:** spegnimento profondo dopo **10 minuti** (`600.000 ms`) di inattività per preservare la batteria.
+- **Deep Sleep automatico:** spegnimento profondo dopo **30 minuti** (`1.800.000 ms`) di inattività per preservare la batteria.
 - **Livello Batteria + ZMK Studio:** reporting batteria attivo e **ZMK Studio** sbloccato (via USB) per eventuali ispezioni o regolazioni rapide.
 - **Compatibilità SuperMini nRF52840:** regolatori DCDC disabilitati via firmware (`CONFIG_BOARD_ENABLE_DCDC=n` e `CONFIG_BOARD_ENABLE_DCDC_HV=n`) per prevenire blocchi/crash sui cloni `nice_nano_v2`.
 
